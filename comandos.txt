@@ -1,0 +1,30 @@
+- Docker.
+docker container run --name sql-server-2019 -d -p 1433:1433 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=sa@12345" mcr.microsoft.com/mssql/server:2019-latest
+
+- Comandos de Entity Framework (EF) usados:
+- Crea un nuevo archivo de migraciones llamado <nombre_migracion> con respecto al estado actual de los modelos o entidades de la base de datos.
+Add-Migration <nombre_migracion>
+
+Por ejemplo, "Add-Migration InitDB" o "Add-Migration AlcoholInBeer".
+
+El archivo de migraciones se crea con una clase en su interior llamada <nombre_migracion> con 2 métodos:
+  * Un método llamado "Up" que se encarga de realizar la migración en la base de datos.
+  * Un método llamado "Dowm" que se encarga de revertir la migración hecha en la base de datos después de haber ejecutado el método "Up".
+
+Además, si es el primer archivo de migraciones que se crea en el poyecto, también se crea un directorio llamado "Migrations" que almacena esos archivos.
+
+- Elimina el último archivo de migraciones creado (no puede eliminarse si el archivo ya ha sido aplicado a la base de datos).
+Remove-Migration
+
+- Para aplicar en la base de datos la última migración creada.
+Update-Database
+
+Para ello, invoca al método "Up" del archivo de migraciones correspondiente.
+
+- Para aplicar en la base de datos la migración indicado con <nombre_migracion>.
+Update-Database <nombre_migracion>
+
+- Si un archivo de migraciones ya ha sido aplicado a la base de datos y queremos reverir los cambios en la base de datos y eliminar ese archivo de migraciones, tenemos 2 opciones:
+  * Ejecutar el comando "Update-Database <nombre_migracion>", para aplicar los cambios de una migración anterior, y, después, ejecutar el comando "Remove-Migration" para eliminar el archivo
+    de migraciones.
+  * Ejecutar el comando: Remove-Migration -Force (revierte los últimos cambios en la base de datos al estado anterior y elimina el último archivo de migraciones creado).
